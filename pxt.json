@@ -1,6 +1,6 @@
 {
     "name": "uitvindlab-games",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "description": "Dutch step-by-step MakeCode Arcade game tutorials",
     "dependencies": {
         "device": "*"
@@ -24,7 +24,37 @@
         "les13.md",
         "les14.md",
         "les15.md",
-        "les16.md"
+        "les16.md",
+        "les17.md",
+        "les18.md",
+        "les19.md",
+        "les20.md",
+        "les21.md",
+        "les22.md",
+        "les23.md",
+        "les24.md",
+        "les25.md",
+        "les26.md",
+        "les27.md",
+        "les28.md",
+        "les29.md",
+        "les30.md",
+        "les31.md",
+        "les32.md",
+        "les33.md",
+        "les34.md",
+        "les35.md",
+        "les36.md",
+        "les37.md",
+        "les38.md",
+        "les39.md",
+        "les40.md",
+        "les41.md",
+        "les42.md",
+        "les43.md",
+        "les44.md",
+        "les45.md",
+        "les46.md"
     ],
     "supportedTargets": [
         "arcade"
