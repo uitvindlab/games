@@ -1,0 +1,33 @@
+{
+    "name": "uitvindlab-games",
+    "version": "0.1.1",
+    "description": "Dutch step-by-step MakeCode Arcade game tutorials",
+    "dependencies": {
+        "device": "*"
+    },
+    "files": [
+        "README.md",
+        "main.blocks",
+        "main.ts",
+        "les01.md",
+        "les02.md",
+        "les03.md",
+        "les04.md",
+        "les05.md",
+        "les06.md",
+        "les07.md",
+        "les08.md",
+        "les09.md",
+        "les10.md",
+        "les11.md",
+        "les12.md",
+        "les13.md",
+        "les14.md",
+        "les15.md",
+        "les16.md"
+    ],
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "blocksprj"
+}
