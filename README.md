@@ -40,7 +40,7 @@ Step-by-step [MakeCode Arcade](https://arcade.makecode.com) tutorials, written i
 | 34 | Jouw twist en een echte test | continues 33: a twist (speed-up, bonus with a lifespan), play-testing with someone, tuning |
 | 35 | Van blokken naar JavaScript | JavaScript editor: reading code, changing numbers and text, autocomplete, errors, copy and paste |
 | 36 | Een spel in JavaScript | JavaScript editor: a small game typed line by line, comments, events with function () { } |
-| 37 | Je spel op een echte spelcomputer | hardware: choosing the console, the .uf2 file, the reset button and copying, safety (follows the console makers' instructions) |
+| 37 | Meer uit je spelcomputer | hardware: vibration (controller extension), the console's system menu, batteries |
 | 38 | Knoppen en een klein scherm | standalone: A pressed and repeated, holding B, the menu button, tips for small screens |
 | 39 | Dino-renner | standalone: gravity, jumping only from the ground, a speed variable that grows, a destroyed event |
 | 40 | Fladdervogel | standalone: gravity, flapping, a random gap computed with a variable |

@@ -307,6 +307,14 @@ Klik op de knop met de **vier pijltjes** naast de spelcomputer. Nu speel je je s
 
 Klik nog een keer op die knop om terug te gaan.
 
+## Heb je een echte spelcomputer?
+
+Heb je een **spelcomputer** voor in je hand, zoals de **Kitronik ARCADE**? Dan kun je je spel er nu op zetten! 🎮
+
+Kijk samen met een volwassene op **uitvindlab.nl/games/spelcomputer**. Daar staat stap voor stap hoe het moet.
+
+Geen spelcomputer? Geen probleem. Je spel werkt ook gewoon hier op het scherm.
+
 ## Klaar! @showdialog
 
 Goed gedaan! Je hebt je eerste **spel** gemaakt, met je eigen held. 🌟

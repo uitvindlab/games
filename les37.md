@@ -1,29 +1,20 @@
-# Les 37: Je spel op een echte spelcomputer
+# Les 37: Meer uit je spelcomputer
 
 ## Welkom! @showdialog
 
 Hoi! Dit is een les van niveau ★★★ **uitdagend**. 💪
 
-Tot nu toe speelde je je spellen op de spelcomputer **op het scherm**. Vandaag zet je een spel op een **echte** spelcomputer die je in je hand houdt! 🎮
+Heb je al een spel op je **echte** spelcomputer gezet? Vandaag haal je er **meer** uit: je spelcomputer gaat **trillen** als je geraakt wordt. En je ontdekt het **menu** en de **batterijen**. 🎮
 
-Er zijn veel spelcomputers voor MakeCode Arcade, bijvoorbeeld de **Kitronik ARCADE**, de **Meowbit** en de **PyBadge**.
-
-⚠️ **Doe deze les samen met een volwassene**: je papa, mama, juf of meester.
+Nog nooit een spel op je spelcomputer gezet? Kijk dan eerst samen met een volwassene op **uitvindlab.nl/games/spelcomputer**.
 
 ## 🧰 Wat heb je nodig? @showdialog
 
-- 🎮 Een **spelcomputer** voor MakeCode Arcade, met opgeladen batterij of nieuwe batterijen.
-- 🔌 Een **USB-kabel** die **data** kan doorgeven. Sommige kabels kunnen alleen **opladen**. Daarmee lukt het niet!
+- 🎮 Een **spelcomputer** voor MakeCode Arcade, met **nieuwe** batterijen.
+- 🔌 Een **USB-kabel** die **data** kan doorgeven.
 - 💻 Een **computer** met een USB-poort.
-- 🧑 Een **volwassene** die meekijkt.
 
-## 🦺 Veilig werken @showdialog
-
-- 🧑 Vraag een **volwassene** om mee te kijken als je de kabel insteekt en bestanden kopieert.
-- 📁 Zet alleen spelbestanden op je spelcomputer die je **zelf** uit MakeCode Arcade hebt gedownload, of die van de **maker** van de spelcomputer komen. Andere bestanden kunnen je spelcomputer **kapot** maken.
-- ⏳ Haal de kabel **niet** los terwijl er een bestand wordt gekopieerd.
-- 🔋 Wordt de spelcomputer of de batterij **heet**? Haal dan meteen de kabel eruit en vertel het aan een volwassene.
-- 🔌 Trek altijd aan de **stekker**, niet aan het snoer.
+Trillen kan alleen als er een **trilmotor** in je spelcomputer zit, zoals bij de **Kitronik ARCADE** en de **ARCADE Max**. Heeft jouw spelcomputer er geen? Dan werkt je spel gewoon, maar voel je niks.
 
 ## Het spel staat klaar
 
@@ -68,87 +59,160 @@ info.onScore(30, function () {
 
 **splash** is Engels voor een **startscherm**. Probeer het: druk op de **spatiebalk** (A) om te beginnen.
 
-## 🧩 Nu: van computer naar spelcomputer @showdialog
+## 🧩 Nu: trillen @showdialog
 
-Zo werkt het:
-1. MakeCode maakt van je spel een **bestand**. De naam eindigt op **.uf2**.
-2. Je zet de spelcomputer in de **kopieerstand**. Dan ziet je computer hem als een **USB-stick**.
-3. Je **sleept** het bestand naar die USB-stick. Klaar!
+**Wat:** Je spelcomputer **trilt** als een steen je raakt.
 
-## Kies je spelcomputer
+**Waarom:** Zo **voel** je wat er in je spel gebeurt. Echte spelcomputers doen dat ook! 📳
 
-Klik onderaan op de knop met de **drie puntjes** (•••), naast **Downloaden**. Kies **kies je hardware**.
+## Au, dat voel je
 
-Er gaat een venster open: **Kies uw hardware**. Klik op het plaatje van **jouw** spelcomputer.
+Klik op ``||controller:Controller||``. Sleep ``||controller:vibrate||`` in het blok ``||sprites:op sprite van type Player overlapt met otherSprite van type Enemy||``, **onder** het blok dat het scherm laat schudden. Typ **200**.
 
-Staat jouw spelcomputer er niet tussen? Kijk dan samen met een volwassene in de handleiding van je spelcomputer.
+```blocks
+scene.setBackgroundColor(15)
+let schip = sprites.create(sprites.space.spaceRedShip, SpriteKind.Player)
+controller.moveSprite(schip)
+schip.setStayInScreen(true)
+info.setLife(3)
+game.setGameOverMessage(false, "Helaas!")
+game.setGameOverMessage(true, "Gewonnen!")
+game.splash("Ruimtestenen", "Druk op A")
+game.onUpdateInterval(600, function () {
+    let steen = sprites.createProjectileFromSide(sprites.space.spaceSmallAsteroid0, 0, 70)
+    steen.x = randint(0, 160)
+    steen.setKind(SpriteKind.Enemy)
+})
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
+    sprites.destroy(otherSprite)
+    info.changeLifeBy(-1)
+    scene.cameraShake(4, 300)
+    controller.vibrate(200)
+})
+game.onUpdateInterval(1000, function () {
+    info.changeScoreBy(1)
+})
+info.onScore(30, function () {
+    game.gameOver(true)
+})
+```
 
-## Het bestand
+**vibrate** is Engels voor **trillen**. **200** betekent: **200 milliseconden** trillen. Dat is een **vijfde** seconde: kort, maar je voelt het goed.
 
-Klik nu op de grote knop **Downloaden**. MakeCode maakt het **.uf2-bestand** van je spel. Je browser zet het meestal in de map **Downloads**.
+## 💡 Een slim trucje @showdialog
 
-Je ziet een venster: **Download voltooid**. Klik op **Klaar**. De knop **Nu koppelen** heb je niet nodig.
+Er is één probleem. Raakt de **laatste** steen je, dan is het **game over**. Begint je spelcomputer dan net te trillen, dan **stopt** hij niet meer, tot je op een knop drukt! 📳📳📳
 
-**Tip:** MakeCode onthoudt jouw spelcomputer. De volgende keer klik je meteen op **Downloaden**.
+Daarom tril je alleen als je **nog levens over hebt**.
 
-## Aansluiten
+## Alleen met levens over
 
-Zet je spelcomputer **aan**. Steek de **USB-kabel** in de spelcomputer en in de computer. 🔌
+Klik op ``||logic:Logisch||``. Sleep ``||logic:als waar dan||`` om het blok ``||controller:vibrate||`` heen. Zet er ``||logic:0 > 0||`` in. Zet ``||info:leven||`` links en laat **0** rechts staan.
 
-## De kopieerstand
+```blocks
+scene.setBackgroundColor(15)
+let schip = sprites.create(sprites.space.spaceRedShip, SpriteKind.Player)
+controller.moveSprite(schip)
+schip.setStayInScreen(true)
+info.setLife(3)
+game.setGameOverMessage(false, "Helaas!")
+game.setGameOverMessage(true, "Gewonnen!")
+game.splash("Ruimtestenen", "Druk op A")
+game.onUpdateInterval(600, function () {
+    let steen = sprites.createProjectileFromSide(sprites.space.spaceSmallAsteroid0, 0, 70)
+    steen.x = randint(0, 160)
+    steen.setKind(SpriteKind.Enemy)
+})
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
+    sprites.destroy(otherSprite)
+    info.changeLifeBy(-1)
+    scene.cameraShake(4, 300)
+    if (info.life() > 0) {
+        controller.vibrate(200)
+    }
+})
+game.onUpdateInterval(1000, function () {
+    info.changeScoreBy(1)
+})
+info.onScore(30, function () {
+    game.gameOver(true)
+})
+```
 
-Druk **één keer** op de **reset**-knop van je spelcomputer:
+Nu trilt hij alleen als je **leven** groter is dan **0**. Bij je laatste leven is het meteen game over, zonder trillen.
 
-| Spelcomputer | Waar zit de **reset**-knop? |
-|---|---|
-| Kitronik ARCADE | aan de **voorkant**, **boven** het scherm |
-| Kittenbot Meowbit | aan de **zijkant**, **rechtsboven** |
-| Adafruit PyBadge / PyGamer | aan de **achterkant**, **linksboven** |
-| BrainPad Arcade | aan de **voorkant**, **rechtsboven** |
-| TinkerGen GameGo | aan de **voorkant**, **onderaan**, rechts van **Menu** |
+## Op het scherm voel je niks
 
-Op het scherm van de spelcomputer verschijnt nu een **downloadscherm**. En op je computer verschijnt een nieuwe **USB-stick**. Bij de Kitronik ARCADE heet die **KIT-ARCD**, bij de PyBadge **BADGEBOOT**. Andere spelcomputers hebben een eigen naam.
+Speel je spel op het scherm en laat je raken. Merk je dat er **niks** trilt? Klopt! De spelcomputer op het scherm heeft geen trilmotor. Je echte spelcomputer wel. 😉
 
-Geen downloadscherm? Druk dan nog een keer op **reset**.
+## Op je spelcomputer
 
-## Kopiëren
+Zet je spel nu op je echte spelcomputer, net als altijd:
 
-Open de map **Downloads**. Zoek het **.uf2-bestand** van je spel. **Sleep** het naar de nieuwe USB-stick.
+1. Klik op **Downloaden**.
+2. Steek de kabel in je spelcomputer en druk op **reset**.
+3. **Sleep** het **.uf2-bestand** naar de USB-stick van je spelcomputer.
 
-Wacht even, en **haal de kabel er niet uit**. De spelcomputer start vanzelf opnieuw... en je spel begint! 🎉
+Weet je niet meer hoe het moet? Op **uitvindlab.nl/games/spelcomputer** staat het stap voor stap, ook per spelcomputer.
 
-Krijg je op de computer een melding dat de USB-stick **niet goed is uitgeworpen**? Dat geeft niks. De spelcomputer start opnieuw, en dan verdwijnt de USB-stick vanzelf.
+## Voel het!
 
-## Speel!
+Haal de kabel eruit, druk op **A** en laat je raken door een steen. Voel je je spelcomputer **trillen**? 📳
 
-Haal de kabel eruit en speel **Ruimtestenen** op je **echte** spelcomputer! Zie je het startscherm? Druk op **A**. 🚀
+Raakt de laatste steen je? Dan is het game over, en trilt hij niet. Klopt dat? 🏆
 
-Hoe voelt het om je spel in je **hand** te houden?
+## 💡 Het menu van je spelcomputer @showdialog
+
+Druk tijdens het spelen op de knop **MENU** van je echte spelcomputer. Je spel staat stil en je ziet het **pauzemenu**. Het is in het Engels:
+
+- 🔊 **VOLUME UP** en **VOLUME DOWN**: geluid **harder** en **zachter**.
+- 💡 **BRIGHTNESS UP** en **BRIGHTNESS DOWN**: het scherm **feller** en **donkerder**. Die zie je niet op het scherm, wel op veel echte spelcomputers.
+- ❌ **CLOSE**: terug naar je spel.
+
+Er staan nog meer knoppen in. **SLEEP** laat je spelcomputer slapen: het scherm gaat uit. Zet hem uit en weer aan om verder te spelen.
+
+Kies met de **pijltjes** en druk op **A**.
+
+## Probeer het menu
+
+Druk op **MENU** op je spelcomputer. Maak het scherm een beetje **donkerder** met **BRIGHTNESS DOWN**. Kies dan **CLOSE** en speel verder.
+
+Je spelcomputer **onthoudt** dit, ook voor je volgende spel. Te donker? Maak hem weer feller met **BRIGHTNESS UP**.
+
+**Tip:** een donkerder scherm gebruikt minder stroom. Dan doen je batterijen **langer** mee. 🔋
+
+## 🔋 Slim met batterijen @showdialog
+
+Dit geldt voor spelcomputers met **AA-batterijen**, zoals de **Kitronik ARCADE**. Heeft jouw spelcomputer een **ingebouwde** batterij? Laad hem dan op met de USB-kabel.
+
+- 🔋 Gebruik **gewone** (alkaline) AA-batterijen. Oplaadbare batterijen werken ook, maar dan is het scherm vaak minder fel.
+- 😴 Wordt het scherm **donkerder** als je spelcomputer trilt of geluid maakt? Dan zijn je batterijen bijna leeg. Vraag een volwassene om **nieuwe**.
+- 🔌 Zit de USB-kabel erin? Dan gebruikt je spelcomputer stroom van de **computer**, niet van de batterijen.
+- ⏻ Klaar met spelen? Zet je spelcomputer **uit** met het schuifje.
+- ♻️ Lege batterijen gooi je **niet** in de prullenbak. Ze gaan in de **batterijenbak**, bijvoorbeeld bij de supermarkt.
 
 ## 🔧 Lukt het niet? @showdialog
 
+- 📳 **Blijft hij trillen?** Druk op een knop. Kijk of het blok ``||logic:als||`` om ``||controller:vibrate||`` heen zit.
+- 📴 **Trilt er niks?** Heeft je spelcomputer wel een **trilmotor**? Kijk ook of je je **nieuwe** spel hebt gedownload, en zet er **nieuwe batterijen** in.
 - 🔌 **Geen USB-stick op de computer?** Probeer een **andere kabel**. Veel kabels kunnen alleen opladen. Druk daarna weer op **reset**.
 - 🎮 **Verkeerde spelcomputer gekozen?** Klik op de **drie puntjes** naast **Downloaden** en kies opnieuw **kies je hardware**.
-- 🙁 **Een droevig gezichtje met een getal?** Dan loopt je spel vast op de spelcomputer. Vaak zijn er dan **te veel sprites** tegelijk. Ruim sprites op die je niet meer nodig hebt.
-- 🐱 **Een Meowbit die niks doet?** Soms moet eerst het **opstartprogramma** van de Meowbit worden vernieuwd. Vraag je volwassene om op de website van **Kittenbot** te kijken.
-
-## 💡 Je eigen spellen @showdialog
-
-Je kunt **elk** spel dat je in MakeCode Arcade maakt op je spelcomputer zetten. Ook je spellen uit de andere lessen!
-
-Open je spel, klik op **Downloaden**, en doe dan hetzelfde: **reset**, **slepen**, **spelen**. 🔁
 
 ## Klaar! @showdialog
 
-Knap! Je spel staat op een **echte spelcomputer**. Nu kun je het overal spelen, en aan iedereen laten zien! 🎮🌟
+Knap! Je spelcomputer **trilt** nu mee met je spel, en je weet hoe het **menu** en de **batterijen** werken. 🎮🌟
 
 🔑 **Geheime code: SPELCOMPUTER**. Typ hem op de lessenpagina bij deze les. Dan krijgt de les een vinkje en verdien je badges!
 
 **Uitdagingen:**
 
-1. Zet je **favoriete** spel uit een andere les op je spelcomputer.
-2. Laat iemand je spel spelen op de spelcomputer. Snapt hij meteen welke knoppen hij moet gebruiken?
+1. Probeer andere getallen bij ``||controller:vibrate||``: **50**, **500**. Hoe kort voelt nog goed?
+2. Laat iemand je spel spelen op de spelcomputer. Schrikt hij van het trillen?
 3. Doe ook **les 38**: daar leer je een spel te maken dat de knoppen **A**, **B** en **MENU** slim gebruikt.
+
+```package
+controller
+```
 
 ```template
 scene.setBackgroundColor(15)
