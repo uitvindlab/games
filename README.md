@@ -50,6 +50,8 @@ Step-by-step [MakeCode Arcade](https://arcade.makecode.com) tutorials, written i
 | 44 | Cadeautjes vangen | standalone: snow effect, falling projectiles, sounds, presents of different value |
 | 45 | Quizspel | standalone: splash, ask, ask for number, if-then-else |
 | 46 | Rekenspel | standalone: a function, random sums, join text, destroy all sprites of a kind |
+| 47 | Rekenrace | Rekenlab (times tables): a function, if-then-else to put the right sign left or right, a counter that ends the race after 12 sums |
+| 48 | Tafelspel met levens | Rekenlab (times tables and division): ask for number, a while loop until 10 right, lives, a random times or division sum |
 
 Open a tutorial directly:
 
